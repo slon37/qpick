@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QPICK — Аксессуары для iPhone 13 Pro Max</title>
+  <link rel="stylesheet" href="main.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ── Loader ── */
+    #pageLoader {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #pageLoader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 3px;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: loaderFadeUp 0.5s ease 0.1s forwards;
+    }
+
+    .loader-logo span {
+      color: #ff5f1f;
+    }
+
+    .loader-bar-wrap {
+      width: 200px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: loaderFadeUp 0.5s ease 0.25s forwards;
+    }
+
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      background: #ff5f1f;
+      border-radius: 2px;
+      animation: loadBar 1.8s cubic-bezier(.4, 0, .2, 1) 0.3s forwards;
+    }
+
+    .loader-hint {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.28);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-family: 'Manrope', sans-serif;
+      opacity: 0;
+      animation: loaderFadeUp 0.5s ease 0.4s forwards, pulse 1.4s ease-in-out 0.8s infinite;
+    }
+
+    @keyframes loaderFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loadBar {
+      0% {
+        width: 0%;
+      }
+
+      35% {
+        width: 50%;
+      }
+
+      65% {
+        width: 78%;
+      }
+
+      88% {
+        width: 92%;
+      }
+
+      100% {
+        width: 100%;
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.28;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    /* ── Base ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #fff;
+      --surface: #f7f7f7;
+      --border: #e8e8e8;
+      --text: #1a1a1a;
+      --muted: #888;
+      --accent: #ff5f1f;
+      --sale: #e03030;
+      --radius: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+
+  <div id="pageLoader">
+    <div class="loader-logo">Q<span>P</span>ICK</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-hint">Загрузка</div>
+  </div>
+
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">Q<span>P</span>ICK</a>
+
+      <!-- Model Selector -->
+      <div class="model-selector-wrap">
+        <div class="model-select" id="modelTrigger">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2" />
+          </svg>
+          <span class="selected-label" id="selectedLabel">Выбрать модель телефона</span>
+          <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+
+        <div class="model-dropdown" id="modelDropdown">
+
+          <div class="brand-group">
+            <div class="brand-header open" data-brand="apple">
+              Apple
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models open" id="brand-apple">
+              <div class="model-option" data-model="iPhone 12">iPhone 12</div>
+              <div class="model-option" data-model="iPhone 12 Max">iPhone 12 Max</div>
+              <div class="model-option" data-model="iPhone 13">iPhone 13</div>
+              <div class="model-option" data-model="iPhone 13 Max">iPhone 13 Max</div>
+              <div class="model-option active" data-model="iPhone 13 Pro Max">iPhone 13 Pro Max</div>
+              <div class="model-option" data-model="iPhone 14">iPhone 14</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="inoi">
+              INOI
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-inoi">
+              <div class="model-option" data-model="INOI A72">INOI A72</div>
+              <div class="model-option" data-model="INOI Note 13">INOI Note 13</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="nokia">
+              Nokia
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-nokia">
+              <div class="model-option" data-model="Nokia G21">Nokia G21</div>
+              <div class="model-option" data-model="Nokia G42">Nokia G42</div>
+              <div class="model-option" data-model="Nokia X30">Nokia X30</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="oppo">
+              Oppo
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-oppo">
+              <div class="model-option" data-model="Oppo A58">Oppo A58</div>
+              <div class="model-option" data-model="Oppo Reno 10">Oppo Reno 10</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="xiaomi">
+              Xiaomi
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-xiaomi">
+              <div class="model-option" data-model="Xiaomi 13">Xiaomi 13</div>
+              <div class="model-option" data-model="Redmi Note 12">Redmi Note 12</div>
+              <div class="model-option" data-model="Poco X5 Pro">Poco X5 Pro</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="realme">
+              Realme
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-realme">
+              <div class="model-option" data-model="Realme 11">Realme 11</div>
+              <div class="model-option" data-model="Realme C55">Realme C55</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="samsung">
+              Samsung
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-samsung">
+              <div class="model-option" data-model="Samsung Galaxy S23">Galaxy S23</div>
+              <div class="model-option" data-model="Samsung Galaxy A54">Galaxy A54</div>
+              <div class="model-option" data-model="Samsung Galaxy A34">Galaxy A34</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="sony">
+              Sony
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-sony">
+              <div class="model-option" data-model="Sony Xperia 1 V">Xperia 1 V</div>
+              <div class="model-option" data-model="Sony Xperia 10 V">Xperia 10 V</div>
+            </div>
+          </div>
+
+          <div class="brand-group">
+            <div class="brand-header" data-brand="vivo">
+              Vivo
+              <svg class="b-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="brand-models" id="brand-vivo">
+              <div class="model-option" data-model="Vivo Y36">Vivo Y36</div>
+              <div class="model-option" data-model="Vivo V29">Vivo V29</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="icon-btn" id="wishIconBtn" onclick="showPage('favorites')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="wishBadge" style="display:none">0</span>
+        </div>
+        <div class="icon-btn" onclick="showPage('cart')" style="cursor:pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="badge">3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mainPage" class="page active">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h1 id="heroTitle">Аксессуары для iPhone 13 Pro Max</h1>
+          <p>Всё для вашего смартфона — в одном месте</p>
+        </div>
+        <svg viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="90"
+          style="flex-shrink:0; filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))">
+          <rect x="8" y="4" width="84" height="172" rx="16" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1.5" />
+          <rect x="14" y="12" width="72" height="156" rx="12" fill="#2c2c2e" />
+          <rect x="38" y="7" width="24" height="6" rx="3" fill="#3a3a3c" />
+          <rect x="20" y="18" width="60" height="140" rx="8" fill="#111" />
+          <circle cx="50" cy="38" r="12" fill="#1a1a1a" stroke="#3a3a3c" stroke-width="1" />
+          <circle cx="50" cy="38" r="7" fill="#0a0a0a" />
+          <circle cx="50" cy="38" r="3" fill="#111" />
+          <rect x="22" y="56" width="56" height="95" rx="4" fill="#1a3a5c" opacity=".6" />
+          <rect x="26" y="60" width="48" height="4" rx="2" fill="rgba(255,255,255,.15)" />
+          <rect x="26" y="68" width="32" height="3" rx="1.5" fill="rgba(255,255,255,.08)" />
+          <rect x="26" y="80" width="48" height="28" rx="4" fill="rgba(255,255,255,.05)" />
+          <rect x="26" y="114" width="20" height="20" rx="4" fill="rgba(255,255,255,.05)" />
+          <rect x="50" y="114" width="24" height="20" rx="4" fill="rgba(255,255,255,.05)" />
+          <rect x="26" y="138" width="48" height="10" rx="3" fill="rgba(255,255,255,.04)" />
+          <circle cx="50" cy="163" r="5" fill="#3a3a3c" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Чехлы</div>
+      <div class="cases-grid">
+        <div class="case-card">
+          <div class="case-img-wrap">
+            <svg viewBox="0 0 64 90" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="90">
+              <rect x="4" y="4" width="56" height="82" rx="10" fill="rgba(200,220,240,.15)" stroke="#cdd8e8"
+                stroke-width="1.5" />
+              <rect x="8" y="8" width="48" height="74" rx="8" fill="rgba(220,235,255,.1)" stroke="rgba(200,220,240,.4)"
+                stroke-width="1" />
+              <ellipse cx="32" cy="45" rx="16" ry="22" fill="rgba(200,220,255,.06)" />
+              <line x1="16" y1="20" x2="48" y2="70" stroke="rgba(200,220,240,.5)" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="case-label">Стеклянные</div>
+        </div>
+        <div class="case-card">
+          <div class="case-img-wrap">
+            <svg viewBox="0 0 64 90" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="90">
+              <rect x="4" y="4" width="56" height="82" rx="12" fill="#d4f5b0" stroke="#a8d878" stroke-width="1.5" />
+              <rect x="9" y="9" width="46" height="72" rx="10" fill="rgba(255,255,255,.25)" />
+              <rect x="28" y="5" width="8" height="3" rx="1.5" fill="#a8d878" />
+            </svg>
+          </div>
+          <div class="case-label">Силиконовые</div>
+        </div>
+        <div class="case-card">
+          <div class="case-img-wrap">
+            <svg viewBox="0 0 64 90" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="90">
+              <rect x="4" y="4" width="56" height="82" rx="10" fill="#2a2a2a" stroke="#444" stroke-width="1.5" />
+              <rect x="8" y="8" width="48" height="74" rx="8" fill="#333" />
+              <line x1="4" y1="4" x2="4" y2="86" stroke="#555" stroke-width="1" />
+              <line x1="60" y1="4" x2="60" y2="86" stroke="#555" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="case-label">Кожаные</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top:28px">
+
+    <div class="section">
+      <div class="section-title">Наушники</div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <line x1="40" y1="10" x2="40" y2="50" stroke="#ccc" stroke-width="1.5" />
+              <line x1="40" y1="50" x2="25" y2="65" stroke="#ccc" stroke-width="1.5" />
+              <line x1="40" y1="50" x2="55" y2="65" stroke="#ccc" stroke-width="1.5" />
+              <circle cx="25" cy="67" r="5" fill="#e0e0e0" stroke="#ccc" stroke-width="1" />
+              <circle cx="55" cy="67" r="5" fill="#e0e0e0" stroke="#ccc" stroke-width="1" />
+              <rect x="35" y="6" width="10" height="6" rx="2" fill="#d0d0d0" />
+            </svg>
+          </div>
+          <div class="product-name">Apple BYZ S852i</div>
+          <div><span class="product-price">2327 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.7</span></div>
+        </div>
+        <div class="product-card" style="border-color:var(--accent);border-width:2px">
+          <div class="wish-btn active"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+              stroke="currentColor" stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <line x1="40" y1="8" x2="40" y2="48" stroke="#bbb" stroke-width="1.5" />
+              <line x1="40" y1="48" x2="22" y2="64" stroke="#bbb" stroke-width="1.5" />
+              <line x1="40" y1="48" x2="58" y2="64" stroke="#bbb" stroke-width="1.5" />
+              <ellipse cx="22" cy="66" rx="6" ry="7" fill="#d8d8d8" stroke="#bbb" stroke-width="1" />
+              <ellipse cx="58" cy="66" rx="6" ry="7" fill="#d8d8d8" stroke="#bbb" stroke-width="1" />
+              <rect x="36" y="4" width="8" height="5" rx="1.5" fill="#ccc" />
+            </svg>
+          </div>
+          <div class="product-name">Apple EarPods</div>
+          <div><span class="product-price">2327 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.5</span></div>
+        </div>
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <rect x="20" y="15" width="40" height="40" rx="6" fill="#f0f0f0" stroke="#ddd" stroke-width="1" />
+              <line x1="30" y1="55" x2="25" y2="68" stroke="#ccc" stroke-width="1.2" />
+              <line x1="50" y1="55" x2="55" y2="68" stroke="#ccc" stroke-width="1.2" />
+              <circle cx="25" cy="70" r="4" fill="#ddd" />
+              <circle cx="55" cy="70" r="4" fill="#ddd" />
+              <rect x="28" y="22" width="24" height="14" rx="3" fill="#e8e8e8" />
+              <rect x="30" y="40" width="20" height="10" rx="2" fill="#e0e0e0" />
+            </svg>
+          </div>
+          <div class="product-name">Apple EarPods</div>
+          <div><span class="product-price">2327 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.5</span></div>
+        </div>
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <line x1="40" y1="10" x2="40" y2="48" stroke="#ccc" stroke-width="1.5" />
+              <line x1="40" y1="48" x2="24" y2="64" stroke="#ccc" stroke-width="1.5" />
+              <line x1="40" y1="48" x2="56" y2="64" stroke="#ccc" stroke-width="1.5" />
+              <circle cx="24" cy="67" r="5.5" fill="#e8e8e8" stroke="#d0d0d0" stroke-width="1" />
+              <circle cx="56" cy="67" r="5.5" fill="#e8e8e8" stroke="#d0d0d0" stroke-width="1" />
+              <rect x="36" y="6" width="8" height="5" rx="1.5" fill="#d0d0d0" />
+              <circle cx="40" cy="30" r="3" fill="#d8d8d8" />
+            </svg>
+          </div>
+          <div class="product-name">Apple BYZ S852i</div>
+          <div><span class="product-price sale">2027 ₸</span><span class="price-old">2527</span><span
+              class="sale-badge">-20%</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.7</span></div>
+        </div>
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <line x1="40" y1="8" x2="40" y2="50" stroke="#ccc" stroke-width="1.5" />
+              <line x1="40" y1="50" x2="20" y2="66" stroke="#ccc" stroke-width="1.5" />
+              <line x1="40" y1="50" x2="60" y2="66" stroke="#ccc" stroke-width="1.5" />
+              <circle cx="20" cy="68" r="5" fill="#e0e0e0" stroke="#ccc" stroke-width="1" />
+              <circle cx="60" cy="68" r="5" fill="#e0e0e0" stroke="#ccc" stroke-width="1" />
+              <rect x="36" y="4" width="8" height="5" rx="1.5" fill="#ccc" />
+            </svg>
+          </div>
+          <div class="product-name">Apple EarPods</div>
+          <div><span class="product-price">2327 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.6</span></div>
+        </div>
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <rect x="18" y="14" width="44" height="44" rx="8" fill="#f2f2f2" stroke="#ddd" stroke-width="1" />
+              <line x1="28" y1="58" x2="22" y2="70" stroke="#ccc" stroke-width="1.2" />
+              <line x1="52" y1="58" x2="58" y2="70" stroke="#ccc" stroke-width="1.2" />
+              <circle cx="22" cy="72" r="4" fill="#ddd" />
+              <circle cx="58" cy="72" r="4" fill="#ddd" />
+              <rect x="26" y="20" width="28" height="12" rx="3" fill="#e6e6e6" />
+              <rect x="28" y="36" width="24" height="16" rx="3" fill="#e0e0e0" />
+            </svg>
+          </div>
+          <div class="product-name">Apple EarPods</div>
+          <div><span class="product-price">2327 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.5</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-bottom:8px">
+      <div class="section-title">Беспроводные наушники</div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div
+            style="position:absolute;top:10px;left:12px;font-size:9px;background:#000;color:#fff;padding:2px 6px;border-radius:4px;font-weight:700">
+            🍎</div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <rect x="22" y="30" width="36" height="42" rx="10" fill="#f5f5f5" stroke="#e0e0e0" stroke-width="1.5" />
+              <path d="M22 40h36" stroke="#e8e8e8" stroke-width="1" />
+              <line x1="34" y1="30" x2="32" y2="12" stroke="#e0e0e0" stroke-width="1.5" />
+              <ellipse cx="31" cy="10" rx="5" ry="6" fill="#f5f5f5" stroke="#ddd" stroke-width="1" />
+              <line x1="46" y1="30" x2="48" y2="12" stroke="#e0e0e0" stroke-width="1.5" />
+              <ellipse cx="49" cy="10" rx="5" ry="6" fill="#f5f5f5" stroke="#ddd" stroke-width="1" />
+              <circle cx="40" cy="68" r="3" fill="#e8e8e8" />
+            </svg>
+          </div>
+          <div class="product-name">Apple AirPods</div>
+          <div><span class="product-price">4027 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.7</span></div>
+        </div>
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <rect x="24" y="28" width="32" height="44" rx="10" fill="#f0f0f0" stroke="#ddd" stroke-width="1.5" />
+              <line x1="33" y1="28" x2="31" y2="13" stroke="#ddd" stroke-width="1.5" />
+              <ellipse cx="30" cy="11" rx="4.5" ry="6" fill="#efefef" stroke="#ddd" stroke-width="1" />
+              <line x1="47" y1="28" x2="49" y2="13" stroke="#ddd" stroke-width="1.5" />
+              <ellipse cx="50" cy="11" rx="4.5" ry="6" fill="#efefef" stroke="#ddd" stroke-width="1" />
+              <circle cx="40" cy="66" r="3" fill="#e0e0e0" />
+            </svg>
+          </div>
+          <div class="product-name">GERLAX GH-04</div>
+          <div><span class="product-price sale">4027 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.7</span></div>
+        </div>
+        <div class="product-card">
+          <div class="wish-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg></div>
+          <div class="product-img-wrap">
+            <svg viewBox="0 0 80 80" width="80" height="80" fill="none">
+              <path d="M20 42 Q20 18 40 18 Q60 18 60 42" stroke="#333" stroke-width="3" fill="none"
+                stroke-linecap="round" />
+              <rect x="14" y="40" width="14" height="20" rx="6" fill="#222" stroke="#444" stroke-width="1" />
+              <rect x="52" y="40" width="14" height="20" rx="6" fill="#222" stroke="#444" stroke-width="1" />
+              <rect x="16" y="42" width="10" height="16" rx="5" fill="#333" />
+              <rect x="54" y="42" width="10" height="16" rx="5" fill="#333" />
+            </svg>
+          </div>
+          <div class="product-name">BOROFONE BO4</div>
+          <div><span class="product-price">7621 ₸</span></div>
+          <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg><span>4.7</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end mainPage -->
+
+  <!-- ── Favorites Page ── -->
+  <div id="favPage" class="page">
+    <div class="fav-page">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+        <button onclick="showPage('main')"
+          style="width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div class="fav-page-title" style="margin-bottom:0">Избранное</div>
+      </div>
+      <div id="favContent"></div>
+    </div>
+  </div>
+
+  <!-- ── Terms Page ── -->
+  <div id="termsPage" class="page">
+    <div style="max-width:1200px;margin:0 auto;padding:24px 24px 0">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px">
+        <button onclick="showPage('main')"
+          style="width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700">Условия сервиса</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:48px">
+
+        <div
+          style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px">
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px">Условия
+            сервиса</div>
+          <p style="font-size:13.5px;line-height:1.7;color:#444">Задача организации, в особенности же курс на
+            социально-ориентированный национальный проект требует от нас системного анализа модели развития! Таким
+            образом, постоянное информационно-техническое обеспечение нашей деятельности требует от нас анализа системы
+            масштабного изменения ряда параметров! С другой стороны социально-экономическое развитие напрямую зависит от
+            всесторонне сбалансированных нововведений?</p>
+        </div>
+
+        <div
+          style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px">
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px">Условия
+            доставки</div>
+          <p style="font-size:13.5px;line-height:1.7;color:#444">Задача организации, в особенности же курс на
+            социально-ориентированный национальный проект требует от нас системного анализа модели развития! Таким
+            образом, постоянное информационно-техническое обеспечение нашей деятельности требует от нас анализа системы
+            масштабного изменения ряда параметров! С другой стороны социально-экономическое развитие напрямую зависит от
+            всесторонне сбалансированных нововведений?</p>
+        </div>
+
+        <div
+          style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px">
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px">Условия
+            возврата</div>
+          <p style="font-size:13.5px;line-height:1.7;color:#444">Задача организации, в особенности же курс на
+            социально-ориентированный национальный проект требует от нас системного анализа модели развития! Таким
+            образом, постоянное информационно-техническое обеспечение нашей деятельности требует от нас анализа системы
+            масштабного изменения ряда параметров! С другой стороны социально-экономическое развитие напрямую зависит от
+            всесторонне сбалансированных нововведений?</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Contacts Page ── -->
+  <div id="contactsPage" class="page">
+    <div style="max-width:1200px;margin:0 auto;padding:24px 24px 48px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+        <button onclick="showPage('main')"
+          style="width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700">Контакты</div>
+      </div>
+
+      <div style="display:flex;gap:16px;align-items:flex-start">
+
+        <!-- Map + address card -->
+        <div
+          style="flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+          <div style="padding:16px 20px 12px;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:600">Наш офис
+          </div>
+          <!-- Static map placeholder styled like the screenshot -->
+          <div
+            style="margin:0 16px;border-radius:12px;overflow:hidden;height:220px;background:#e8e4dc;position:relative">
+            <svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+              <!-- Background -->
+              <rect width="440" height="220" fill="#ede9e0" />
+              <!-- Roads -->
+              <rect x="0" y="85" width="440" height="22" fill="#fff" opacity=".9" />
+              <rect x="0" y="130" width="440" height="14" fill="#fff" opacity=".7" />
+              <rect x="160" y="0" width="18" height="220" fill="#fff" opacity=".9" />
+              <rect x="260" y="0" width="12" height="220" fill="#fff" opacity=".7" />
+              <rect x="360" y="0" width="28" height="220" fill="#fff" opacity=".85" />
+              <rect x="60" y="0" width="14" height="220" fill="#fff" opacity=".6" />
+              <!-- Blocks -->
+              <rect x="10" y="10" width="44" height="70" rx="4" fill="#d6d0c4" />
+              <rect x="10" y="112" width="44" height="44" rx="4" fill="#d6d0c4" />
+              <rect x="80" y="10" width="72" height="70" rx="4" fill="#ccc7bb" />
+              <rect x="80" y="112" width="72" height="44" rx="4" fill="#ccc7bb" />
+              <rect x="184" y="10" width="68" height="70" rx="4" fill="#d6d0c4" />
+              <rect x="184" y="112" width="68" height="44" rx="4" fill="#d6d0c4" />
+              <rect x="278" y="10" width="74" height="70" rx="4" fill="#ccc7bb" />
+              <rect x="278" y="112" width="74" height="44" rx="4" fill="#ccc7bb" />
+              <rect x="396" y="10" width="40" height="70" rx="4" fill="#d6d0c4" />
+              <rect x="396" y="112" width="40" height="44" rx="4" fill="#d6d0c4" />
+              <!-- Road labels -->
+              <text x="220" y="100" text-anchor="middle" font-size="10" fill="#aaa" font-family="sans-serif">ул.
+                Аксай</text>
+              <text x="390" y="100" text-anchor="middle" font-size="10" fill="#aaa" font-family="sans-serif">ул.
+                Алматы</text>
+              <!-- Pin -->
+              <circle cx="220" cy="96" r="10" fill="#ff5f1f" opacity=".15" />
+              <circle cx="220" cy="96" r="5" fill="#ff5f1f" />
+              <circle cx="220" cy="96" r="2.5" fill="#fff" />
+            </svg>
+          </div>
+          <div style="padding:14px 20px 18px;display:flex;align-items:flex-start;gap:8px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"
+              style="flex-shrink:0;margin-top:2px">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:2px">Аксай 3а, 62ф, Алматы, Казахстан</div>
+              <div style="font-size:12px;color:var(--muted)">3 этаж, 35 кабинет</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social icons column -->
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="#" class="icon-btn"
+            style="width:48px;height:48px;border-radius:14px;text-decoration:none;color:var(--text)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z" />
+            </svg>
+          </a>
+          <a href="#" class="icon-btn"
+            style="width:48px;height:48px;border-radius:14px;text-decoration:none;color:var(--text);font-size:13px;font-weight:700;font-family:'Unbounded',sans-serif">
+            ВК
+          </a>
+          <a href="#" class="icon-btn"
+            style="width:48px;height:48px;border-radius:14px;text-decoration:none;color:var(--text)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" class="icon-btn"
+            style="width:48px;height:48px;border-radius:14px;text-decoration:none;color:var(--text);font-size:11px;font-weight:700;font-family:'Unbounded',sans-serif">
+            TG
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Phone -->
+      <div style="margin-top:20px;display:flex;align-items:center;gap:12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z" />
+        </svg>
+        <a href="tel:+77777777777"
+          style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:600;color:var(--text);text-decoration:none">+7
+          777 777 77 77</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Cart Page ── -->
+  <div id="cartPage" class="page">
+    <div style="max-width:1200px;margin:0 auto;padding:24px 24px 48px">
+
+      <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;margin-bottom:20px">Корзина</div>
+
+      <div style="display:flex;gap:20px;align-items:flex-start">
+
+        <!-- Left column -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+
+          <!-- Cart items -->
+          <div id="cartItems"></div>
+
+          <!-- Delivery card -->
+          <div
+            style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+            <div style="margin:14px 14px 0;border-radius:10px;overflow:hidden;height:130px;background:#ede9e0">
+              <svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <rect width="440" height="130" fill="#ede9e0" />
+                <rect x="0" y="50" width="440" height="16" fill="#fff" opacity=".9" />
+                <rect x="0" y="88" width="440" height="10" fill="#fff" opacity=".7" />
+                <rect x="100" y="0" width="14" height="130" fill="#fff" opacity=".85" />
+                <rect x="220" y="0" width="10" height="130" fill="#fff" opacity=".7" />
+                <rect x="340" y="0" width="20" height="130" fill="#fff" opacity=".8" />
+                <rect x="8" y="8" width="84" height="38" rx="3" fill="#d6d0c4" />
+                <rect x="8" y="68" width="84" height="16" rx="3" fill="#d6d0c4" />
+                <rect x="116" y="8" width="96" height="38" rx="3" fill="#ccc7bb" />
+                <rect x="116" y="68" width="96" height="16" rx="3" fill="#ccc7bb" />
+                <rect x="232" y="8" width="100" height="38" rx="3" fill="#d6d0c4" />
+                <rect x="232" y="68" width="100" height="16" rx="3" fill="#d6d0c4" />
+                <rect x="364" y="8" width="68" height="38" rx="3" fill="#ccc7bb" />
+                <rect x="364" y="68" width="68" height="16" rx="3" fill="#ccc7bb" />
+                <text x="50" y="44" text-anchor="middle" font-size="8" fill="#aaa" font-family="sans-serif">ул.
+                  Айдосова</text>
+                <text x="170" y="44" text-anchor="middle" font-size="8" fill="#aaa"
+                  font-family="sans-serif">Magnum</text>
+                <text x="282" y="44" text-anchor="middle" font-size="8" fill="#aaa"
+                  font-family="sans-serif">ИНВИТРО</text>
+                <circle cx="200" cy="58" r="7" fill="#ff5f1f" opacity=".18" />
+                <circle cx="200" cy="58" r="4" fill="#ff5f1f" />
+                <circle cx="200" cy="58" r="1.8" fill="#fff" />
+              </svg>
+            </div>
+            <div style="padding:10px 14px 14px;display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <path d="M16 8h4l3 4v4h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+                <span style="font-size:13px;font-weight:500">Доставка курьером</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </div>
+              <span style="font-family:'Unbounded',sans-serif;font-size:12px;font-weight:600">499 ₸</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right summary -->
+        <div
+          style="width:220px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;flex-shrink:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <span style="font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--muted)">ИТОГО</span>
+            <span id="cartTotal" style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700">Т 0</span>
+          </div>
+          <button
+            style="width:100%;background:#1a1a1a;color:#fff;border:none;border-radius:10px;padding:12px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;cursor:pointer">
+            Перейти к оформлению
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Q<span>P</span>ICK</div>
+    <div class="footer-nav">
+      <a href="#" onclick="showPage('favorites');return false">Избранное</a>
+      <a href="#" onclick="showPage('cart');return false">Корзина</a>
+      <a href="#" onclick="showPage('contacts');return false">Контакты</a>
+    </div>
+    <div class="footer-nav">
+      <a href="#" onclick="showPage('terms');return false">Условия сервиса</a>
+      <a href="#">О нас</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="footer-social">
+        <a href="#" class="social-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z" />
+          </svg>
+        </a>
+        <a href="#" class="social-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a>
+        <a href="#" class="social-icon" style="font-size:11px;font-weight:700;font-family:'Unbounded',sans-serif">TG</a>
+        <a href="#" class="social-icon">
+          <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor">
+            <path
+              d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+          </svg>
+        </a>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="lang-btn active">РУС</button>
+        <button class="lang-btn">KAZ</button>
+        <button class="lang-btn">ENG</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Loader ──
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 300);
+    });
+    // ── Page switching ──
+    function showPage(name) {
+      document.getElementById('mainPage').classList.toggle('active', name === 'main');
+      document.getElementById('favPage').classList.toggle('active', name === 'favorites');
+      document.getElementById('termsPage').classList.toggle('active', name === 'terms');
+      document.getElementById('contactsPage').classList.toggle('active', name === 'contacts');
+      document.getElementById('cartPage').classList.toggle('active', name === 'cart');
+      const wishBtn = document.getElementById('wishIconBtn');
+      wishBtn.classList.toggle('fav-active', name === 'favorites');
+      if (name === 'favorites') renderFavorites();
+      if (name === 'cart') renderCart();
+      window.scrollTo(0, 0);
+    }
+
+    // ── Cart state ──
+    const cartItems = [
+      { id: 1, name: 'Apple BYZ S852i', price: 2927, qty: 1, imgSvg: `<svg viewBox="0 0 60 60" width="60" height="60" fill="none"><line x1="30" y1="8" x2="30" y2="36" stroke="#ccc" stroke-width="1.5"/><line x1="30" y1="36" x2="19" y2="48" stroke="#ccc" stroke-width="1.5"/><line x1="30" y1="36" x2="41" y2="48" stroke="#ccc" stroke-width="1.5"/><circle cx="19" cy="50" r="4" fill="#e0e0e0" stroke="#ccc" stroke-width="1"/><circle cx="41" cy="50" r="4" fill="#e0e0e0" stroke="#ccc" stroke-width="1"/><rect x="26" y="4" width="8" height="5" rx="1.5" fill="#d0d0d0"/></svg>` },
+    ];
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      let html = '';
+      let total = 0;
+
+      cartItems.forEach(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        html += `
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;position:relative" data-id="${item.id}">
+          <button onclick="removeCartItem(${item.id})" style="position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--sale)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+            <div style="width:70px;height:70px;background:var(--bg);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${item.imgSvg}</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px">${item.name}</div>
+              <div style="font-size:12px;color:var(--muted)">${item.price.toLocaleString()} ₸</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px">
+              <button onclick="changeQty(${item.id}, -1)" style="width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text)">−</button>
+              <span style="font-size:14px;font-weight:600;min-width:16px;text-align:center">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" style="width:28px;height:28px;border-radius:50%;background:var(--accent);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:#fff">+</button>
+            </div>
+            <span style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700">${lineTotal.toLocaleString()} ₸</span>
+          </div>
+        </div>`;
+      });
+
+      if (cartItems.length === 0) {
+        html = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:40px;text-align:center">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Корзина пуста</div>
+        <button onclick="showPage('main')" style="background:#1a1a1a;color:#fff;border:none;border-radius:10px;padding:10px 28px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;cursor:pointer">В каталог товаров</button>
+      </div>`;
+      }
+
+      container.innerHTML = html;
+      totalEl.textContent = 'Т ' + (total + (cartItems.length > 0 ? 499 : 0)).toLocaleString();
+    }
+
+    function changeQty(id, delta) {
+      const item = cartItems.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      renderCart();
+    }
+
+    function removeCartItem(id) {
+      const idx = cartItems.findIndex(i => i.id === id);
+      if (idx !== -1) cartItems.splice(idx, 1);
+      renderCart();
+    }
+
+
+    // ── Model dropdown ──
+    const trigger = document.getElementById('modelTrigger');
+    const dropdown = document.getElementById('modelDropdown');
+    const selectedLabel = document.getElementById('selectedLabel');
+    const heroTitle = document.getElementById('heroTitle');
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      trigger.classList.toggle('open', isOpen);
+    });
+
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('open');
+      trigger.classList.remove('open');
+    });
+
+    dropdown.addEventListener('click', (e) => e.stopPropagation());
+
+    document.querySelectorAll('.brand-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const brand = header.dataset.brand;
+        const models = document.getElementById('brand-' + brand);
+        const isOpen = models.classList.toggle('open');
+        header.classList.toggle('open', isOpen);
+      });
+    });
+
+    document.querySelectorAll('.model-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.model-option').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        const model = opt.dataset.model;
+        selectedLabel.textContent = model;
+        heroTitle.textContent = 'Аксессуары для ' + model;
+        dropdown.classList.remove('open');
+        trigger.classList.remove('open');
+      });
+    });
+
+    // ── Favorites ──
+    function updateBadge() {
+      const active = document.querySelectorAll('.wish-btn.active').length;
+      const badge = document.getElementById('wishBadge');
+      badge.style.display = active > 0 ? 'flex' : 'none';
+      badge.textContent = active;
+    }
+
+    document.querySelectorAll('.wish-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.classList.toggle('active');
+        updateBadge();
+      });
+    });
+
+    function renderFavorites() {
+      const favContent = document.getElementById('favContent');
+      const activeCards = Array.from(document.querySelectorAll('#mainPage .product-card')).filter(card =>
+        card.querySelector('.wish-btn.active')
+      );
+
+      if (activeCards.length === 0) {
+        favContent.innerHTML = `
+        <div class="fav-empty">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <p>Вы ещё ничего не добавили в избранное</p>
+          <button onclick="showPage('main')">Перейти к товарам</button>
+        </div>`;
+        return;
+      }
+
+      // Group by section
+      const sections = {};
+      activeCards.forEach(card => {
+        const section = card.closest('.section');
+        const sectionName = section ? section.querySelector('.section-title').childNodes[0].textContent.trim() : 'Другое';
+        if (!sections[sectionName]) sections[sectionName] = [];
+        sections[sectionName].push(card);
+      });
+
+      let html = '';
+      Object.entries(sections).forEach(([title, cards]) => {
+        html += `<div style="margin-bottom:32px">
+        <div class="section-title" style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+          ${title}<span style="flex:1;height:1px;background:var(--border);display:block"></span>
+        </div>
+        <div class="product-grid">`;
+        cards.forEach(card => {
+          const clone = card.cloneNode(true);
+          // Remove fixed border highlight on clone
+          clone.style.borderColor = '';
+          clone.style.borderWidth = '';
+          // Make wish btn work on the clone
+          const wb = clone.querySelector('.wish-btn');
+          wb.classList.add('active');
+          wb.addEventListener('click', e => {
+            e.stopPropagation();
+            // Toggle off original
+            const name = card.querySelector('.product-name').textContent;
+            const originalWish = card.querySelector('.wish-btn');
+            originalWish.classList.remove('active');
+            updateBadge();
+            renderFavorites();
+          });
+          html += clone.outerHTML;
+          // replace last added card's wish button click via event delegation below
+        });
+        html += `</div></div>`;
+      });
+
+      favContent.innerHTML = html;
+
+      // Attach remove events on rendered clones
+      favContent.querySelectorAll('.wish-btn').forEach((wb, i) => {
+        wb.addEventListener('click', e => {
+          e.stopPropagation();
+          // find matching original card
+          const cardEl = wb.closest('.product-card');
+          const nameText = cardEl.querySelector('.product-name').textContent;
+          document.querySelectorAll('#mainPage .product-card').forEach(orig => {
+            if (orig.querySelector('.product-name').textContent === nameText) {
+              orig.querySelector('.wish-btn').classList.remove('active');
+            }
+          });
+          updateBadge();
+          renderFavorites();
+        });
+      });
+    }
+
+    // ── Language ──
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
